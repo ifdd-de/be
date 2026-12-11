@@ -2,6 +2,13 @@
 
 The version scheme follows the other IFDD repositories: `YY.MM.N`.
 
+## [Unreleased]
+
+- README: `ifdd_be_role_nodes_read`, `ifdd_be_role_nodes_write` and
+  `ifdd_be_role_public` are shared variables. The keycloak template creates
+  the roles under the same names (before, it had variables of its own for the
+  signed-in and the write role), the ui template shows its menu with them.
+
 ## [26.11.11] - 2026-11-24
 
 - Version aligned across all ifdd-de repositories: `ifdd_be_version` and

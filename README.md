@@ -33,9 +33,9 @@ Beyond the usual host, port and OIDC values:
 |---|---|
 | `ifdd_be_core_version` | version constraint for the `ifdd-be-core` dependency |
 | `ifdd_be_aspects` | JSON mapping of REST path segment to aspect name; no single quote (`.env` holds it in single quotes) |
-| `ifdd_be_role_nodes_read` | client role required for reading (nodes, types, scopes, graph data) |
-| `ifdd_be_role_nodes_write` | client role required for writing nodes (`PUT`, `PATCH`, `DELETE`) |
-| `ifdd_be_role_public` | client role required by `/prot_version` (signed in, no further rights) |
+| `ifdd_be_role_nodes_read` | client role required for reading (nodes, types, scopes, graph data); shared with the keycloak template, which creates the role, and the ui template, which shows the menu with it |
+| `ifdd_be_role_nodes_write` | client role required for writing nodes (`PUT`, `PATCH`, `DELETE`); shared with the keycloak template, which creates the role, and the ui template, which shows the menu with it |
+| `ifdd_be_role_public` | client role required by `/prot_version` (signed in, no further rights); shared with the keycloak template, which creates the role |
 | `ifdd_oidc_realm` | realm URL; access tokens must carry it as issuer (`iss`) |
 | `ifdd_context_root` | shared: root of the context names, default `ifdd.de`; the context pattern of the development user when auth is off (`IFDD_CONTEXT_ROOT`) |
 | `ifdd_schema_url` | shared: base URL of the schema service; documents are accepted only with a context from below it |
