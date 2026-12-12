@@ -5,3 +5,7 @@ certs/*
 
 # Local builds of the documentation (docs/en, docs/de)
 docs/_build/
+
+# Local wheels for the image (e.g. an unpublished ifdd-be-core); only the
+# placeholder is versioned.
+wheels/*.whl

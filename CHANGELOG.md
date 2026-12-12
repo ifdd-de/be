@@ -2,8 +2,12 @@
 
 The version scheme follows the other IFDD repositories: `YY.MM.N`.
 
-## [Unreleased]
+## [26.12.11] - 2026-12-11
 
+- Version aligned across all ifdd-de repositories (26.12.11).
+- `ifdd_be_version` and `ifdd_be_core_version` 26.12.11 (ifdd-be-core with
+  FastAPI 0.167).
+- `.gitignore`: `wheels/*.whl`; only the placeholder of `wheels/` is versioned.
 - README: `ifdd_be_role_nodes_read`, `ifdd_be_role_nodes_write` and
   `ifdd_be_role_public` are shared variables. The keycloak template creates
   the roles under the same names (before, it had variables of its own for the
