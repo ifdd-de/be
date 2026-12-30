@@ -22,10 +22,12 @@ and ignores unknown names.
 | `IFDD_BE_URL` | `{{ cookiecutter.ifdd_be_url }}` | public URL; not read by `ifdd-be-core`, kept for people and scripts |
 | `IFDD_BE_AUTH_ENABLED` | `{{ cookiecutter.ifdd_be_enable_auth }}` | check tokens |
 | `IFDD_VERSIONING` | `{{ cookiecutter.ifdd_be_enable_versioning }}` | keep replaced versions as history |
+| `IFDD_BE_OTEL_ENABLED`, `OTEL_EXPORTER_OTLP_ENDPOINT`, `OTEL_SERVICE_NAME` | `{{ cookiecutter.ifdd_be_enable_otel }}`, `{{ cookiecutter.ifdd_be_otlp_endpoint }}`, `{{ cookiecutter.ifdd_be_prj_slug }}` | report requests to an OpenTelemetry collector, its base URL, and the name of this backend there |
 | `IFDD_BE_SSL_ENABLED` | `{{ cookiecutter.ifdd_be_enable_tls }}` | session cookie only over HTTPS (follows the deprecated `ifdd_be_enable_tls`) |
 | `IFDD_TYPE_URL`, `IFDD_SCHEMA_URL` | `{{ cookiecutter.ifdd_type_url }}`, `{{ cookiecutter.ifdd_schema_url }}` | vocabularies; contexts are accepted only from below the schema URL |
 | `IFDD_ASPECTS` | `{{ cookiecutter.ifdd_be_aspects }}` | REST path segment to aspect |
 | `IFDD_ROLE_NODES_READ`, `IFDD_ROLE_NODES_WRITE`, `IFDD_ROLE_PUBLIC` | `{{ cookiecutter.ifdd_be_role_nodes_read }}`, `{{ cookiecutter.ifdd_be_role_nodes_write }}`, `{{ cookiecutter.ifdd_be_role_public }}` | node roles |
+| `IFDD_ROLE_NODES_ERASE`, `IFDD_ROLE_NAMES_READ` | `{{ cookiecutter.ifdd_be_role_nodes_erase }}`, `{{ cookiecutter.ifdd_be_role_names_read }}` | roles for erasing and for reading names |
 | `IFDD_CONTEXT_ROOT` | `{{ cookiecutter.ifdd_context_root }}` | context pattern of the development user |
 | `IFDD_CORS_ORIGINS` | `["{{ cookiecutter.ifdd_ui_url }}"]` | allowed browser origins |
 | `POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_DB`, `POSTGRES_USER` | `{{ cookiecutter.ifdd_be_postgres_host }}`, `{{ cookiecutter.ifdd_be_postgres_port }}`, `{{ cookiecutter.ifdd_be_postgres_db }}`, `{{ cookiecutter.ifdd_be_postgres_user }}` | database |

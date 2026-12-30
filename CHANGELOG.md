@@ -4,6 +4,17 @@ The version scheme follows the other IFDD repositories: `YY.MM.XY`, X is the
 variant (0 development/demo, 1 first production variant, …), Y the attempt;
 releases before 26.11.11 followed `YY.MM.N`.
 
+## [Unreleased]
+
+- New variables `ifdd_be_enable_otel` (default `n`) and
+  `ifdd_be_otlp_endpoint`: report every request with person and client to an
+  OpenTelemetry collector. Older versions of ifdd-be-core ignore them.
+- New variables `ifdd_be_role_nodes_erase` (default `ifdd_nodes_erase`) and
+  `ifdd_be_role_names_read` (default `ifdd_names_ro`), shared with the keycloak
+  template: the roles ifdd-be-core checks for
+  `DELETE /{segment}/{id}/versions` and `POST /names`. Older versions of
+  ifdd-be-core ignore them.
+
 ## [26.12.12] - 2026-12-13
 
 - Version aligned across all ifdd-de repositories (26.12.12).

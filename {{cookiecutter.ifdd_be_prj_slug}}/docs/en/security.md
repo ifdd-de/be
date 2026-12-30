@@ -35,6 +35,8 @@ them through groups in Keycloak.
 | public | `{{ cookiecutter.ifdd_be_role_public }}` | `/prot_version` |
 | read | `{{ cookiecutter.ifdd_be_role_nodes_read }}` | every read endpoint |
 | write | `{{ cookiecutter.ifdd_be_role_nodes_write }}` | PUT, PATCH, DELETE |
+| erase | `{{ cookiecutter.ifdd_be_role_nodes_erase }}` | DELETE of all versions of a document |
+| names | `{{ cookiecutter.ifdd_be_role_names_read }}` | names of objects by `@id`, no documents |
 
 Base and aspect contexts need only these roles. A **domain context** (a
 dotted name such as `breaker.grid.example.ifdd.de`) also needs a **context
@@ -53,6 +55,21 @@ authentication off **and** puts the backend behind Traefik under
 `{{ cookiecutter.ifdd_be_host }}`: whoever reaches the proxy can read and write
 everything. Run the development setup only on a machine that nobody else
 can reach.
+
+## Who asked for what
+
+With `ifdd_be_enable_otel=y` (here `{{ cookiecutter.ifdd_be_enable_otel }}`) the backend
+reports every request to an OpenTelemetry collector, which passes it on to
+the system that keeps and evaluates it, for example a SIEM. A record holds
+the person (`user.id`, the claim `sub`), the client (`ifdd.client`, the claim
+`azp`), the address, method, path and status. Refused requests are included.
+It never holds the token, a body, the query of the URL or the text of an
+error. A client cannot keep its requests out.
+
+The records are personal data: they need a purpose, a time after which they
+are deleted, and few people who may read them. The collector must be
+reachable from the network `{{ cookiecutter.ifdd_proxy_network }}`; without TLS keep it
+inside the Docker networks.
 
 ## Secrets
 

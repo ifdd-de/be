@@ -63,7 +63,8 @@ for workers and pool. The values above are starting points.
 
 ## Monitoring
 
-There is no metrics endpoint. What can be watched from outside: `/version`
+There is no metrics endpoint. Requests can be reported to an OpenTelemetry
+collector, see {ref}`ifdd-be-security`. What can be watched from outside: `/version`
 (up), `/prot_version` with a token (the realm and the token check work), the
 health state of both containers, and the error rate in the access log. The
 proxy in front answers 429 when a client exceeds its rate limit; that shows

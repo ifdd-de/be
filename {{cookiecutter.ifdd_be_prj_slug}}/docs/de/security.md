@@ -35,6 +35,8 @@ bekommen sie über Gruppen in Keycloak.
 | angemeldet | `{{ cookiecutter.ifdd_be_role_public }}` | `/prot_version` |
 | lesen | `{{ cookiecutter.ifdd_be_role_nodes_read }}` | jeden lesenden Endpunkt |
 | schreiben | `{{ cookiecutter.ifdd_be_role_nodes_write }}` | PUT, PATCH, DELETE |
+| endgültig löschen | `{{ cookiecutter.ifdd_be_role_nodes_erase }}` | DELETE aller Versionen eines Dokuments |
+| Namen | `{{ cookiecutter.ifdd_be_role_names_read }}` | Namen von Objekten über ihre `@id`, keine Dokumente |
 
 Base- und Aspekt-Contexts brauchen nur diese Rollen. Ein **Domänen-Context**
 (ein Name mit Punkten wie `breaker.grid.example.ifdd.de`) braucht zusätzlich
@@ -54,6 +56,21 @@ die Anmeldung ab **und** stellt das Backend unter `{{ cookiecutter.ifdd_be_host 
 hinter Traefik: Wer den Proxy erreicht, kann alles lesen und schreiben. Den
 Entwicklungsaufbau nur auf einem Rechner betreiben, den sonst niemand
 erreicht.
+
+## Wer hat was angefragt
+
+Mit `ifdd_be_enable_otel=y` (hier `{{ cookiecutter.ifdd_be_enable_otel }}`) meldet das
+Backend jede Anfrage an einen OpenTelemetry-Collector. Er gibt sie an das
+System weiter, das sie aufbewahrt und auswertet, zum Beispiel ein SIEM. Eine
+Meldung enthält die Person (`user.id`, Claim `sub`), den Client
+(`ifdd.client`, Claim `azp`), Adresse, Methode, Pfad und Status. Abgelehnte
+Anfragen sind dabei. Nie enthalten sind Token, Inhalte, der Suchteil der URL
+und Fehlertexte. Ein Client kann seine Anfragen nicht heraushalten.
+
+Die Meldungen sind personenbezogene Daten: Sie brauchen einen Zweck, eine
+Löschfrist und wenige Leseberechtigte. Der Collector muss aus dem Netz
+`{{ cookiecutter.ifdd_proxy_network }}` erreichbar sein; ohne TLS gehört er in die
+Docker-Netze.
 
 ## Secrets
 
