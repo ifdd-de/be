@@ -4,8 +4,10 @@ The version scheme follows the other IFDD repositories: `YY.MM.XY`, X is the
 variant (0 development/demo, 1 first production variant, …), Y the attempt;
 releases before 26.11.11 followed `YY.MM.N`.
 
-## [Unreleased]
+## [26.12.13] - 2026-12-31
 
+- Version aligned across all ifdd-de repositories (26.12.13).
+- `ifdd_be_version` and `ifdd_be_core_version` 26.12.13.
 - New variables `ifdd_be_enable_otel` (default `n`) and
   `ifdd_be_otlp_endpoint`: report every request with person and client to an
   OpenTelemetry collector. Older versions of ifdd-be-core ignore them.
