@@ -36,11 +36,15 @@ Beyond the usual host, port and OIDC values:
 | `ifdd_be_role_nodes_read` | client role required for reading (nodes, types, scopes, graph data); shared with the keycloak template, which creates the role, and the ui template, which shows the menu with it |
 | `ifdd_be_role_nodes_write` | client role required for writing nodes (`PUT`, `PATCH`, `DELETE`); shared with the keycloak template, which creates the role, and the ui template, which shows the menu with it |
 | `ifdd_be_role_public` | client role required by `/prot_version` (signed in, no further rights); shared with the keycloak template, which creates the role |
+| `ifdd_be_role_nodes_erase` | client role required for erasing a document with its history (`DELETE /{segment}/{id}/versions`); shared with the keycloak template, which creates the role and grants it to nobody |
+| `ifdd_be_role_names_read` | client role required for reading names by `@id` (`POST /names`), e.g. for the UI of another backend; shared with the keycloak template, which creates the role and grants it to nobody |
 | `ifdd_oidc_realm` | realm URL; access tokens must carry it as issuer (`iss`) |
 | `ifdd_context_root` | shared: root of the context names, default `ifdd.de`; the context pattern of the development user when auth is off (`IFDD_CONTEXT_ROOT`) |
 | `ifdd_schema_url` | shared: base URL of the schema service; documents are accepted only with a context from below it |
 | `ifdd_ui_url` | browser origin of the UI (`scheme://host[:port]`), the only origin CORS allows; shared with the ui and keycloak templates |
 | `ifdd_be_enable_versioning` | `y` (default): a write keeps the versions it replaces as history in system time; `n`: it deletes them. Valid-time periods are kept either way (`IFDD_VERSIONING`, see `ifdd-be-core`) |
+| `ifdd_be_enable_otel` | `n` (default); `y`: report every request with person and client to an OpenTelemetry collector (`IFDD_BE_OTEL_ENABLED`, see `ifdd-be-core`) |
+| `ifdd_be_otlp_endpoint` | base URL of the collector (OTLP over HTTP), e.g. `http://otel-collector:4318`; required with `ifdd_be_enable_otel=y` |
 | `ifdd_be_postgres_image` | PostgreSQL image, default `postgres:18`; ifdd-be-core needs 13 or later (`btree_gist`, `pg_trgm`) |
 | `ifdd_be_version` | service version, used in the image tag, `/version` and the OpenAPI document |
 | `ifdd_proxy_network` | shared: external Docker network of the proxy, default `proxy-net`; the compose files join it and name it in `traefik.docker.network` |

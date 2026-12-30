@@ -32,6 +32,14 @@ if not origin or origin.group(4) == DEFAULT_PORTS[origin.group(1)]:
           '(no path, no trailing slash, no default port), got %r' % ifdd_ui_url)
     sys.exit(1)
 
+# Without a usable address the records would go nowhere, and nobody would notice.
+ENDPOINT_REGEX = r'^https?://[A-Za-z0-9][A-Za-z0-9.-]*(:[0-9]{1,5})?(/[A-Za-z0-9._/-]*)?$'
+ifdd_be_otlp_endpoint = '{{ cookiecutter.ifdd_be_otlp_endpoint }}'
+if '{{ cookiecutter.ifdd_be_enable_otel }}' == 'y' and not re.match(ENDPOINT_REGEX, ifdd_be_otlp_endpoint):
+    print('ERROR: ifdd_be_enable_otel needs ifdd_be_otlp_endpoint, the base URL of the '
+          'collector such as http://otel-collector:4318, got %r' % ifdd_be_otlp_endpoint)
+    sys.exit(1)
+
 # .env holds these values in single quotes, so that a shell can source it.
 for name, value in (
     ("ifdd_be_prj_name", r"""{{ cookiecutter.ifdd_be_prj_name }}"""),

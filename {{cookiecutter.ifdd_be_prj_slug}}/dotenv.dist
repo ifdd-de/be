@@ -20,12 +20,21 @@ IFDD_BE_SSL_ENABLED={{cookiecutter.ifdd_be_enable_tls}}
 IFDD_TYPE_URL={{cookiecutter.ifdd_type_url}}
 IFDD_SCHEMA_URL={{cookiecutter.ifdd_schema_url}}
 
+# y: report every request with person and client to an OpenTelemetry collector
+# (OTLP over HTTP, base URL without /v1/traces). If the collector asks for
+# credentials, add OTEL_EXPORTER_OTLP_HEADERS here; it is a secret.
+IFDD_BE_OTEL_ENABLED={{cookiecutter.ifdd_be_enable_otel}}
+OTEL_EXPORTER_OTLP_ENDPOINT={{cookiecutter.ifdd_be_otlp_endpoint}}
+OTEL_SERVICE_NAME={{cookiecutter.ifdd_be_prj_slug}}
+
 # REST path segment -> aspect. Single quotes keep the JSON intact when a
 # shell sources this file; docker compose and the backend read the same value.
 IFDD_ASPECTS='{{cookiecutter.ifdd_be_aspects}}'
 IFDD_ROLE_NODES_READ={{cookiecutter.ifdd_be_role_nodes_read}}
 IFDD_ROLE_NODES_WRITE={{cookiecutter.ifdd_be_role_nodes_write}}
 IFDD_ROLE_PUBLIC={{cookiecutter.ifdd_be_role_public}}
+IFDD_ROLE_NODES_ERASE={{cookiecutter.ifdd_be_role_nodes_erase}}
+IFDD_ROLE_NAMES_READ={{cookiecutter.ifdd_be_role_names_read}}
 # Context pattern of the development user (IFDD_BE_AUTH_ENABLED=n): it may use
 # every domain context below this name. With auth on, patterns come from the
 # client roles with a dot in the access token.

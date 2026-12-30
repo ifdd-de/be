@@ -64,7 +64,9 @@ für Prozesse und Pool. Die Werte oben sind Startwerte.
 
 ## Überwachung
 
-Einen Metrik-Endpunkt gibt es nicht. Von außen beobachten lassen sich:
+Einen Metrik-Endpunkt gibt es nicht. Anfragen lassen sich an einen
+OpenTelemetry-Collector melden, siehe {ref}`ifdd-be-security`. Von außen
+beobachten lassen sich:
 `/version` (läuft), `/prot_version` mit Token (Realm und Token-Prüfung
 funktionieren), der Healthcheck-Zustand beider Container und die Fehlerquote
 im Access-Log. Der vorgeschaltete Proxy antwortet mit 429, wenn ein Client
