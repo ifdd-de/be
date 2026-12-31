@@ -4,6 +4,14 @@ The version scheme follows the other IFDD repositories: `YY.MM.XY`, X is the
 variant (0 development/demo, 1 first production variant, …), Y the attempt;
 releases before 26.11.11 followed `YY.MM.N`.
 
+## [26.12.14] - 2026-12-31
+
+- Version aligned across all ifdd-de repositories (26.12.14).
+- `ifdd_be_version` and `ifdd_be_core_version` 26.12.14.
+- CI: apt no longer reads the Microsoft packages of the runner image, which
+  sometimes answer 403; downloads are tried again.
+- Needs ifdd-be-core 26.12.14 with FastAPI 0.170 and uvicorn 0.58.
+
 ## [26.12.13] - 2026-12-31
 
 - Version aligned across all ifdd-de repositories (26.12.13).
